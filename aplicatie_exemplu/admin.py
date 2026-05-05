@@ -77,7 +77,6 @@ admin.site.site_title = "Administrare Petshop"
 admin.site.index_title = "Bine ai venit in Panoul de Administrare"
 
 
-# TASK 6 - AFISARE IN ADMIN.PY A DATELOR DIN PROFILUTILIZATOR
 # 1. Definim un "Inline" (o secțiune atașată)
 class ProfilInline(admin.StackedInline):
     model = ProfilUtilizator

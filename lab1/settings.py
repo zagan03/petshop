@@ -142,18 +142,17 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587 
 EMAIL_USE_TLS = True 
-EMAIL_HOST_USER = 'proiectpetshop8@gmail.com'
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+DEFAULT_FROM_EMAIL = f'Petshop <{EMAIL_HOST_USER}>'
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_PASSWORD")
-DEFAULT_FROM_EMAIL = 'Petshop <proiectpetshop8@gmail.com>'
 
-# Lab 7 - Task 3 - ADMINI CARE PRIMESC MAILURI
+
 SERVER_EMAIL = EMAIL_HOST_USER 
 ADMINS = [
-    ('zagan', 'czagan788@gmail.com'),
-    ('admin2','zagan808@outlook.com')
+    ('Admin', os.getenv("ADMIN_EMAIL_1")),
+    ('Admin2', os.getenv("ADMIN_EMAIL_2"))
 ]
 
-# LAB 7 - TASK 4 - SETARI LOGGING
 
 LOGGING = {
     'version': 1,
