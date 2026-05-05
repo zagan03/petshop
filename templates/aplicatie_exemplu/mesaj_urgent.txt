@@ -1,0 +1,13 @@
+URGENT: Reduceri de {{discount}}%!
+Timpul trece! Campania "{{subiect}}" se termina curand.
+Lista categoriilor cu pret redus:
+{% for cat in categorii %}
+* {{cat}}
+{%endfor%}
+
+Detalii suplimentare:
+{{mesaj}}
+
+Data limita este: {{data_expirare}}
+
+Profita acum de reduceri la categoriile participante.   

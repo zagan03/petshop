@@ -1,0 +1,117 @@
+{% extends 'aplicatie_exemplu/baza.html' %}
+{% load static %}
+{% block title %}Detalii produs{% endblock %}
+{% block content %}
+<div class="produs-detalii-container" style="padding: 20px;">
+    
+    <h1>{{ produs.nume_produs }}</h1>
+    <p>Brand: {{ produs.brand.nume_brand }} | Categorie: {{ produs.categorie.nume_categorie }}</p>
+    <hr>
+
+    <div class="detalii-layout" style="display: flex; gap: 30px;">
+        
+        <div class="galerie" style="flex: 1;">
+            <h2>Imagini</h2>
+            
+           {% if produs.imagine_de_afisat %}
+                    <img id = "imagine-principala" src="{{ produs.imagine_de_afisat.imagine.url }}" alt="{{ produs.nume_produs }}"
+                    style = "
+                             width: 60%;
+                             height: auto;
+                             display: block;
+                             margin: 0 auto;">
+                {% else %}
+                    <div class="produs-imagine-placeholder">
+                        <span>Fără imagine</span>
+                    </div>
+                {% endif %} 
+
+                <div class ="galerie-thumbnailuri" style = "display:flex; gap: 10px; margin-top: 20px;flex-wrap: wrap;">
+                    {% for imagine_secundara in produs.imagini.all|dictsortreversed:"este_principala" %}
+                    <img src ="{{imagine_secundara.imagine.url}}" 
+                    alt = "Thumbnail"
+                    style = "width: 80px;
+                     height: 80px;
+                      object-fit: cover;
+                      cursor: pointer;">
+                    {% endfor %}
+                </div>
+            </div>
+
+        <div class="info-variante" style="flex: 1;">
+            <h2 style = "margin-top: 1vh;">Alege Varianta</h2>
+            
+            {% for varianta in produs.variante.all %}
+                <div class="varianta-optiune" style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+                    
+                    <p>
+                        <strong>{{ varianta.get_tip_variatie_display }}:</strong> 
+                        {{ varianta.valoare_variatie }} 
+                        {% if varianta.tip_variatie != 'DIM' and varianta.tip_variatie != 'Culoare' %}
+                           ({{ varianta.get_tip_variatie_display }})
+                        {% endif %}
+                    </p>
+                    
+                    <p>
+                        <strong style="color: green;">Preț: {{ varianta.pret }} RON</strong>
+                        <br>
+                        Stoc: {{ varianta.stoc }} buc.
+                    </p>
+                    
+                    </div>
+            {% empty %}
+                <p>Acest produs nu are variante disponibile momentan.</p>
+            {% endfor %}
+
+            <h3>Potrivit pentru:</h3>
+            <p>
+                {% for animal in produs.pentru_animale.all %}
+                    <span style="border: 1px solid #ccc; padding: 5px; margin-right: 5px; border-radius: 5px; display: inline-block; margin-top: 10px; ">
+                        {{ animal.specie }}
+                    </span>
+                {% empty %}
+                    <p>Nu este specificată specia.</p>
+                {% endfor %}
+            </p>
+        </div>
+    </div>
+    
+    <div class="descriere-completa" style="margin-top: 40px;">
+        <h2>Descriere</h2>
+        <p>{{ produs.descriere }}</p>
+        </div>
+
+</div>
+<hr> 
+{% if istoric %}
+    <div class="istoric-vizualizare" style="margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <h3>👀 Vizualizate recent</h3>
+        <ul style="list-style-type: none; padding: 0;">
+            {% for item in istoric %}
+
+
+                    <li style="margin-bottom: 10px; padding: 10px; background-color: #f9f9f9; border-radius: 5px;">
+                        <a href="{% url 'detalii_produs' item.id %}" style="text-decoration: none; color: #333; font-weight: bold; display: block;">
+                            {{ item.nume_produs }} 
+                            <span style="font-weight: normal; color: #666; font-size: 0.9em;">
+                                - Brand: {{ item.brand.nume_brand }}
+                            </span>
+                        </a>
+                    </li>
+
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    </div>
+<script> // cod pentru schimbarea imaginilor
+    let mainImg = document.getElementById('imagine-principala')
+    let secImages = document.querySelectorAll('.galerie-thumbnailuri img')
+    secImages.forEach(function(image) {
+        image.addEventListener('click', function() {
+            mainImg.src = image.src;
+        })
+    })
+
+</script>
+{% endblock %}

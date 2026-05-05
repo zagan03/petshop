@@ -1,0 +1,38 @@
+{% extends 'aplicatie_exemplu/baza.html' %}
+
+{% block title %}Adaugă Produs{% endblock %}
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 30px auto; padding: 20px; background: #fff; border-radius: 8px; border: 1px solid #ddd;">
+    
+    <h1 style="text-align: center; margin-bottom: 20px;">Adaugă un Produs Nou</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label style="font-weight: bold; display: block; margin-bottom: 5px;">
+                    {{ field.label }} 
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: #6c757d; font-size: 0.85em; display: block; margin-top: 5px;">
+                    {{ field.help_text }}
+                    </small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div style="color: red; font-size: 0.9em;">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" style="width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 1.1em; cursor: pointer; margin-top: 10px;">
+            Salvează Produsul
+        </button>
+    </form>
+
+</div>
+{% endblock %}

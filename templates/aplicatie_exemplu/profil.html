@@ -1,0 +1,35 @@
+{% extends 'aplicatie_exemplu/baza.html' %}
+
+{% block title %}Profilul Meu{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 20px;">
+    <h1>Bine ai venit!</h1>
+    
+    {% if user.is_authenticated %}
+        <div class="card" style="padding: 20px; border: 1px solid #ddd;">
+            <h3>Datele tale (din sesiune):</h3>
+            <p><strong>Nume:</strong> {{ info.nume_complet }}</p>
+            <p><strong>Email:</strong> {{ info.email }}</p>
+            <p><strong>Telefon:</strong> {{ info.telefon }}</p>
+            <p><strong>Țară/Oraș:</strong> {{ info.tara }}, {{ info.oras }}</p>
+            <p><strong>Judet:</strong> {{info.judet}} </p>
+            <p><strong>Strada numar:</strong> {{info.strada_nr}}</p>
+            <p><strong>Cod Postal:</strong> {{info.cod_postal}}</p>
+        </div>
+        
+        <br>
+        
+        <a href="{% url 'schimbare_parola' %}" class="btn btn-warning">
+            Schimba Parola
+        </a>
+
+        <a href="{% url 'logout' %}" class="btn btn-danger" style="margin-left: 10px;">
+            Logout
+        </a>
+    {% else %}
+        <p>Nu ești logat.</p>
+        <a href="{% url 'login' %}">Mergi la Login</a>
+    {% endif %}
+</div>
+{% endblock %}

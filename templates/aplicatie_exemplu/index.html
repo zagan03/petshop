@@ -1,0 +1,31 @@
+{% extends 'aplicatie_exemplu/baza.html' %} {%load static %}{% block title %}
+Pagina Principala - Petshop {% endblock %} {% block content %}
+<img
+  src="{% static 'aplicatie_exemplu/imagini/banner_acasa.jpg' %}"
+  alt="Banner
+Petshop"
+  style="width: 100%; height: 70vh"
+/>
+<section
+  id="categorii"
+  style="height: 400 px; background: #f0f0f0; padding: 20px; margin-top: 20px"
+>
+  <h3>Categorii Principale</h3>
+  <p>Caini</p>
+  <p>Pisici</p>
+</section>
+<section
+  id="promotii"
+  style="height: 400px; background: #e0e0e0; padding: 20px; margin-top: 20px"
+>
+  <h3>!!PROMOTII!!</h3>
+  <p>Produse reduse!</p>
+</section>
+<section
+  id="branduri"
+  style="height: 400px; background: #d0d0d0; padding: 20px; margin-top: 20px"
+>
+  <h3>Branduri Populare</h3>
+  <p>Conținut pentru secțiunea "Branduri Populare"</p>
+</section>
+{% endblock %}

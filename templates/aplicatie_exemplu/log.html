@@ -1,0 +1,32 @@
+{% extends 'aplicatie_exemplu/baza.html' %} {% block title %}Log Accesări
+{%endblock %} {% block content %}
+<style>
+  table,
+  th,
+  td {
+    border: 1px solid black;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  th,
+  td {
+    padding: 5px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+</style>
+
+<h1>Log Accesări</h1>
+
+{{ html_nr_accesari|safe }} {{ html_detalii_accesari|safe }}
+
+<p>Total accesari inregistrate: {{ k }}</p>
+{{ mesaj_eroare|safe }}
+<hr />
+
+{{ lista_html|safe }} {{ html_statistici|safe }} {% endblock %}

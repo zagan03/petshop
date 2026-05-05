@@ -1,0 +1,20 @@
+{% extends 'aplicatie_exemplu/baza.html'%} {% block title %} Formular Promotie
+{%endblock%} {%block content%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adaugă Promoție</title>
+    </head>
+<body>
+
+    <h1>Creează o noua Promotie</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Salvează și Trimite Email</button>
+    </form>
+
+</body>
+</html>
+{%endblock%}

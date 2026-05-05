@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.venv/
+venv/
+.env
+
+# Django
+db.sqlite3
+media/
+
+# Logs
+*.log
+debug.log
+info.log
+error.log
+warning.log
+critical.log
+
+# IDE
+.idea/
+.vscode/
+
+*.sql
+backup.bat
+backup_date.sql

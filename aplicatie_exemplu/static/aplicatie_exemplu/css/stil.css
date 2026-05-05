@@ -1,0 +1,131 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+.meniu-principal {
+  text-align: center;
+}
+.meniu-principal ul {
+  list-style: none;
+  background: #8c52ff;
+}
+.meniu-principal ul li {
+  display: inline-block;
+  position: relative;
+}
+.meniu-principal ul li a {
+  display: block;
+  padding: 20px 25px;
+  color: #ffff;
+  text-decoration: none;
+  font-size: 20px;
+}
+.meniu-principal ul li ul.dropdown li {
+  display: block;
+}
+.meniu-principal li ul.dropdown {
+  min-width: 100%;
+  background: #8c52ff;
+  position: absolute;
+  z-index: 999;
+  display: none;
+
+  left: 50%;
+  transform: translateX(-50%);
+}
+.meniu-principal ul li a:hover {
+  background: #3a2b57;
+}
+
+.meniu-principal ul li:hover ul.dropdown {
+  display: block;
+}
+
+.meniu-principal ul li ul.dropdown li a {
+  padding: 12px 15px;
+  font-size: 16px;
+  text-align: center;
+}
+/* .pagina-container {
+    max-width: 60rem;
+    margin: 0 auto;    /* Centrează containerul pe ecran */
+
+.lista-produse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.6rem, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.produs-card { 
+  border: 1px solid #eeee;
+  border-radius: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.produs-card:hover {
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  transform: translateY(-5px);
+}
+
+.produs-imagine {
+  height: 12rem;
+  width: 60%;
+  margin: auto;
+}
+
+.produs-continut {
+  padding: 1rem;
+  flex-grow: 1;
+}
+.produs-continut h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  min-height: 10rem;
+}
+
+.produs-continut h3 a {
+  color: #333;
+  text-decoration: none;
+  font-weight: normal;
+}
+.produs-continut h3 a:hover {
+  color: purple;
+  text-decoration: underline;
+}
+.produs-pret-container {
+  padding: 1rem;
+  border-top: 1px solid #f0f0f0; /* Linie de separare */
+  border-radius: 0 0 1rem 1rem; 
+  background: #fafafa;    
+
+}
+
+/* Stilizare Mesaje */
+.mesaj {
+  padding: 10px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.mesaj.info { 
+  color: blue;
+}
+.mesaj.debug {
+  color: yellow;
+}
+.mesaj.error {
+  color: red;
+}
+.mesaj.warning {
+  color: orange;
+}
+.mesaj.success {
+  color: green;
+}

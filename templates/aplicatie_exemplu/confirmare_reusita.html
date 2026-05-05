@@ -1,0 +1,14 @@
+{% extends 'aplicatie_exemplu/baza.html ' %}
+
+{% block content %}
+<div class="container" style="text-align: center; margin-top: 50px;">
+    {% if succes %}
+        <h1 style="color: green;">Succes! ✅</h1>
+        <p>{{ mesaj }}</p>
+        <a href="{% url 'login' %}" class="btn">Mergi la Autentificare</a>
+    {% else %}
+        <h1 style="color: red;">Eroare ❌</h1>
+        <p>{{ mesaj }}</p>
+    {% endif %}
+</div>
+{% endblock %}

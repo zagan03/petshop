@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{% block title %}Pagina mea{% endblock %}</title>
+    <link rel="stylesheet" href="{%static "aplicatie_exemplu/css/stil.css"%}" type = "text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <header>
+      <nav class="meniu-principal">
+        <ul>
+          <li>
+            <a href="{%url 'index' %}">Acasa</a>
+            <ul class="dropdown">
+              <li><a href="{%url 'index' %}#categorii">Categorii </a></li>
+              <li><a href="{%url 'index' %}#promotii">Promotii </a></li>
+              <li><a href="{%url 'index' %}#branduri">Branduri </a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="{%url 'despre'%}"> Despre </a>
+            <ul class="dropdown">
+              <li>
+                <a href="{% url 'despre' %}#povestea">Povestea Noastră</a>
+              </li>
+              <li><a href="{% url 'despre' %}#valori">Valorile Noastre</a></li>
+            </ul>
+          </li>
+          <li><a href="{%url 'contact'%}">Contact</a></li>
+          <li><a href="{% url 'lista_produse'%}">Produse </a></li>
+          <li>
+            <a href="#">Categorii</a> <ul class="dropdown">
+              {% for cat in meniu_categorii %}
+              <li>
+                <a href = "{% url 'afisare_categorie' nume_categorie=cat.nume_categorie %}">
+                  {{cat.nume_categorie}}
+                </a>
+              </li>
+              {%endfor%}
+            </ul>
+          </li>
+          <li><a href="{% url 'adaugare_produs' %}">
+            Adaugare Produs
+          </a>
+          </li>
+          {% if user.is_authenticated %}
+            
+            <li>
+                <a href="{% url 'profil' %}" style="color: #ffeb3b; font-weight: bold;">
+                    <i class="fa-solid fa-user"></i> {{ user.username }}
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'logout' %}">Logout</a>
+            </li>
+
+        {% else %}
+
+            <li>
+                <a href="{% url 'register' %}">Înregistrare</a>
+            </li>
+            <li>
+                <a href="{% url 'login' %}">Login</a>
+            </li>
+
+        {% endif %}
+        </ul>
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>
+      <p>© 2025 Site-ul meu</p>
+      <p>Adresa ta IP este: <strong>{{ip_client}}</strong></p>
+    </footer>
+  </body>
+</html>

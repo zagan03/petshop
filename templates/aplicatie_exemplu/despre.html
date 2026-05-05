@@ -1,0 +1,31 @@
+{% extends 'aplicatie_exemplu/baza.html' %} {%load static%} {% block title %}
+Despre Noi {%endblock %} {% block content %}
+
+<img
+  src="{% static 'aplicatie_exemplu/imagini/cine_suntem.jpg' %}"
+  alt="Who We Are Banner"
+  style="
+    width: 100%;
+    height: 60vh;
+    object-fit: contain;
+    object-position: center;
+    background-color: #f0f0f0;
+  "
+/>
+
+<section
+  id="povestea"
+  style="height: 500px; background: #f0f8ff; padding: 20px"
+>
+  <h3>Povestea Noastră</h3>
+  <p>Conținut pentru secțiunea "Povestea Noastră"...</p>
+</section>
+
+<section
+  id="valori"
+  style="height: 500px; background: #f8f0ff; padding: 20px; margin-top: 20px"
+>
+  <h3>Valorile Noastre</h3>
+  <p>Conținut pentru secțiunea "Valorile Noastre"...</p>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{
+    "nume": "Zagan",
+    "prenume": "Claudiu",
+    "CNP": "1991213891233",
+    "data_nasterii": "1999-12-13",
+    "email": "zagan_claudiu65@yahoo.com",
+    "tip_mesaj": "intrebare",
+    "subiect": "Reclamatie mesaj",
+    "minim_zile_asteptare": 10,
+    "mesaj": "Salut! Acesta este primul mesaj Zagan",
+    "varsta": "25 ani și 11 luni",
+    "urgent": false,
+    "ip_utilizator": "127.0.0.1",
+    "data_ora_sosire": "2025-11-26 23:28:40"
+}

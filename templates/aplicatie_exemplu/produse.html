@@ -1,0 +1,188 @@
+{% extends 'aplicatie_exemplu/baza.html' %}
+{% load static %}
+
+{% block title %}Toate Produsele{% endblock %}
+
+{% block content %}
+<div class="pagina-container">
+    <div class="zona-filtre" style="background: #f9f9f9; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+    <h3>Filtrează Produsele</h3>
+
+    <form method="GET">
+        {% if form.non_field_errors %}
+        <div style="background: #ffe6e6; color: red; padding: 10px; border-radius: 5px; margin-bottom: 15px;">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            
+                {% for field in form %}
+                    {% if field.name == 'categorie' and categorie_curenta %}
+                    <div style = "display: none;">
+                        {{ field }} 
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9rem;">
+                            {{ field.label }}
+                        </label>
+                        <input type="text" 
+                        class="form-control" 
+                        value="{{ categorie_curenta.nume_categorie }}" 
+                        disabled 
+                        style="background-color: #e9ecef; cursor: not-allowed;">
+                    </div>      
+                    {% elif categorie_curenta and field.name == 'animal'%}                
+                    {% else %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9rem;">
+                            {{ field.label }}
+                        </label>
+                        
+                        {{ field }}      
+
+                        {% if field.errors %}
+                            <div style="color: red; font-size: 0.8rem; margin-top: 5px;">
+                                {% for error in field.errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+                
+            </div>
+
+        <input type="hidden" name="sort" value="{{ sortare_activa }}">
+
+        <div style="margin-top: 20px;">
+            <button type="submit" style="background: #8c52ff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">
+                Aplică Filtrele
+            </button>
+            {% if categorie_curenta %}   
+                <a href="{% url 'afisare_categorie' nume_categorie=categorie_curenta.nume_categorie %}" 
+                   id="buton-resetare"
+                   style="margin-left: 15px; text-decoration: none; color: #555;">
+                    Resetează filtrele
+                </a>
+            {% else %}
+            <a href="{% url 'lista_produse' %}" style="margin-left: 15px; text-decoration: none; color: #555;" id = 'buton-resetare'>
+                Resetează tot
+            </a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+{% if mesaj_repaginare %}
+    <div style="background-color: #fff3cd; color: #856404; padding: 15px; margin-bottom: 20px; border: 1px solid #ffeeba; border-radius: 5px; text-align: center;">
+        <i class="fa-solid fa-circle-exclamation"></i> 
+        {{ mesaj_repaginare }}
+    </div>
+{% endif %}
+
+{% if page_obj %}
+    <div class="lista-produse-grid"> 
+        
+        {% for produs in page_obj %}
+            <div class="produs-card"> 
+                
+                {% if produs.imagine_de_afisat %}
+                    <img class="produs-imagine" src="{{ produs.imagine_de_afisat.imagine.url }}" alt="{{ produs.nume_produs }}">
+                {% else %}
+                    <div class="produs-imagine-placeholder">
+                        <span>Fără imagine</span>
+                    </div>
+                {% endif %}
+
+                <div class="produs-continut">
+                    <h3>
+                        <a href="{% url 'detalii_produs' produs.id %}">
+                        {{ produs.nume_produs }}
+                        </a>
+                    </h3>
+                    <p class="meta-categorie">
+                        <a href="{% url 'afisare_categorie' nume_categorie=produs.categorie.nume_categorie %}" 
+                        style="text-decoration: none; color: inherit;">
+                    
+                        {% if produs.categorie.iconita %}
+                            <i class="{{ produs.categorie.iconita }}" style="margin-right: 5px; color: purple;"></i>
+                        {% endif %}
+                        
+                        {{ produs.categorie.nume_categorie }}
+                    </a>
+                    </p>
+                </div>
+
+                <div class="produs-pret-container">
+                    {% if produs.cea_mai_ieftina_varianta %}
+                        <p class="produs-pret">
+                            <strong>De la: </strong>
+                            {{ produs.cea_mai_ieftina_varianta.pret }} RON
+                            
+                            {% if produs.cea_mai_ieftina_varianta.tip_variatie == 'DIM' %}
+                                (Mărimea {{ produs.cea_mai_ieftina_varianta.valoare_variatie }})
+                            {% else %}
+                            <br>
+                                {{ produs.cea_mai_ieftina_varianta.valoare_variatie }} {{ produs.cea_mai_ieftina_varianta.get_tip_variatie_display }}
+                            {% endif %}
+                        </p>
+                    {% else %}
+                        <p><strong style="color: red;">Preț indisponibil</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+        
+    </div> 
+    <hr>
+    <!-- paginare pentru filtre in cazul in care avem mai multe pagini de rezultate pt o filtrare--> 
+
+    <div class="paginare" style="margin-top: 20px; text-align: center; font-size: 1.2em;">
+        <span class="step-links">
+            
+            {% if page_obj.has_previous %}
+                <a href="?page=1&nume={{ form.nume.value|default_if_none:'' }}&categorie={{ form.categorie.value|default_if_none:'' }}&brand={{ form.brand.value|default_if_none:'' }}&animal={{ form.animal.value|default_if_none:'' }}&pret_minim={{ form.pret_minim.value|default_if_none:'' }}&pret_maxim={{ form.pret_maxim.value|default_if_none:'' }}&sort={{ sortare_activa }}">
+                    &laquo; Prima
+                </a>
+                <a href="?page={{ page_obj.previous_page_number }}&nume={{ form.nume.value|default_if_none:'' }}&categorie={{ form.categorie.value|default_if_none:'' }}&brand={{ form.brand.value|default_if_none:'' }}&animal={{ form.animal.value|default_if_none:'' }}&pret_minim={{ form.pret_minim.value|default_if_none:'' }}&pret_maxim={{ form.pret_maxim.value|default_if_none:'' }}&sort={{ sortare_activa }}">
+                    &lsaquo; Înapoi
+                </a>
+            {% endif %}
+
+            <span class="current">
+                Pagina {{ page_obj.number }} din {{ page_obj.paginator.num_pages }}.
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}&nume={{ form.nume.value|default_if_none:'' }}&categorie={{ form.categorie.value|default_if_none:'' }}&brand={{ form.brand.value|default_if_none:'' }}&animal={{ form.animal.value|default_if_none:'' }}&pret_minim={{ form.pret_minim.value|default_if_none:'' }}&pret_maxim={{ form.pret_maxim.value|default_if_none:'' }}&sort={{ sortare_activa }}">
+                    Înainte &rsaquo;
+                </a>
+                <a href="?page={{ page_obj.paginator.num_pages }}&nume={{ form.nume.value|default_if_none:'' }}&categorie={{ form.categorie.value|default_if_none:'' }}&brand={{ form.brand.value|default_if_none:'' }}&animal={{ form.animal.value|default_if_none:'' }}&pret_minim={{ form.pret_minim.value|default_if_none:'' }}&pret_maxim={{ form.pret_maxim.value|default_if_none:'' }}&sort={{ sortare_activa }}">
+                    Ultima &raquo;
+                </a>
+            {% endif %}
+            
+        </span>
+    </div>
+    
+    {% else %}
+        <div class = "mesaj-eroare" style="text-align: center; padding: 50px; color: #666;">
+            <h2 style="color: #8c52ff;">Ups! Nu am gasit niciun produs.</h2>
+            <p style="font-size: 1.2rem; margin-top: 10px;">Incearca sa modifici filtrele sau sa resetezi cautarea.</p>
+            <br>
+            <a href="{% url 'lista_produse' %}" style="padding: 10px 20px; background: #333; color: white; text-decoration: none; border-radius: 5px;">
+                Resetează Filtrele
+            </a>
+        </div>
+    {% endif %}
+<script>
+    let btnReset = document.getElementById('buton-resetare');
+    let mesaj = btnReset.addEventListener('click', function(event) {
+       let mesaj = confirm("Esti sigur ca vrei sa resetezi filtrele? Vei pierde selectia Actuala!")
+       if (mesaj == false) {
+        event.preventDefault();
+       }
+    });
+</script>
+{% endblock %}

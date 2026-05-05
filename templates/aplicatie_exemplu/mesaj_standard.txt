@@ -1,0 +1,15 @@
+Salutare!
+Avem o noua promotie activa: {{nume}}
+Beneficiezi de o reducere de {{discount}}% la produsele din urmatoarele categorii:
+{% for cat in categorii %}
+- {{cat}}
+{%endfor%}
+
+Detalii suplimentare:
+{{mesaj}}
+
+
+Grabeste-te, oferta expira la data de: {{data_expirare}}.
+
+O zi buna, 
+Echipa PetShop

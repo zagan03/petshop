@@ -1,0 +1,24 @@
+{% extends 'aplicatie_exemplu/baza.html' %}
+
+{% block title %}Schimbare Parolă{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 20px; max-width: 500px; margin: 0 auto;">
+    <h2>Schimbă Parola</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.non_field_errors }}
+        
+        {% for field in form %}
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label>{{ field.label }}</label>
+                {{ field }} {{ field.errors }} 
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-warning" style="margin-top: 10px;">Change Password</button>
+    </form>
+</div>
+{% endblock %}
